@@ -1,0 +1,97 @@
+# Mirrors the sidebar of https://docs.vervotech.com (same sections, same order).
+# Each page: "Title": url-slug-with-id
+# A new page on the site that is not listed here is saved to _unsorted/ and
+# reported in the sync PR, so you can add it here in the right place.
+
+base_url: https://docs.vervotech.com
+
+sections:
+  - name: Hotel Mapping
+    dir: hotel-mapping
+    openapi: https://hotelmapping.vervotech.com/swagger/v1/swagger.json
+    guides:
+      Getting Started: getting-started-1677930m0
+      Access & Onboarding with Vervotech: access-onboarding-with-vervotech-1019070m0
+      Explore your providers: explore-your-providers-1019073m0
+      Integration and Go Live: integration-and-go-live-1019086m0
+      Map Providers Content: map-providers-content-1019080m0
+      Webhook: webhook-1019093m0
+      References: references-1287926m0
+      FAQ: faq-1299700m0
+    endpoints:
+      Metadata Content:
+        Get Master Hotel Facilities: get-master-hotel-facilities-16383692e0
+        Get Master Hotel Chains: get-master-hotel-chains-16383693e0
+        Get Master Hotel Brands: get-master-hotel-brands-16383694e0
+        Get Master Property Types: get-master-property-types-16383695e0
+        Get All Master Countries: get-all-master-countries-16383696e0
+        Get All Vervotech IDs: get-all-vervotech-ids-16383691e0
+      Mappings:
+        Get Mappings: get-mappings-16383683e0
+        Get New Mappings: get-new-mappings-16383684e0
+        Get Updated Mappings: get-updated-mappings-16383685e0
+        Get Deleted Mappings: get-deleted-mappings-16383686e0
+        Get Mapping Statistics: get-mapping-statistics-16383687e0
+        Export Mappings File: export-mappings-file-16383690e0
+        Get Mapping Counts: get-mapping-counts-16383682e0
+        Get Provider Hotel Mappings by Provider ID: get-provider-hotel-mappings-by-provider-id-16383689e0
+        Get Provider Hotel Mappings by Vervotech ID: get-provider-hotel-mappings-by-vervotech-id-16383688e0
+      Curated Content:
+        Get Updated Curated Content: get-updated-curated-content-34517081e0
+        Get Curated Content by Provider Hotel IDs: get-curated-content-by-provider-hotel-ids-16383701e0
+        Get Curated Content by Vervotech IDs: get-curated-content-by-vervotech-ids-16383702e0
+      Provider Content:
+        Get Unmapped Provider Hotels: get-unmapped-provider-hotels-16383706e0
+        Get Unmapped Provider Hotels V2: get-unmapped-provider-hotels-v2-16383707e0
+        Create Unmapped Provider Hotels File: create-unmapped-provider-hotels-file-16383708e0
+        Get All Provider Names: get-all-provider-names-16383705e0
+        Get Provider Content by Provider Hotel IDs: get-provider-content-by-provider-hotel-ids-16383703e0
+        Get Provider Content by Vervotech IDs: get-provider-content-by-vervotech-ids-16383704e0
+      Location Content:
+        Get Location by ID: get-location-by-id-19360443e0
+        Get All Locations: get-all-locations-19360442e0
+      Operational APIs:
+        Review Mappings of Booked Hotels by File: review-mappings-of-booked-hotels-by-file-16383698e0
+        Review Mappings of Booked Hotels: review-mappings-of-booked-hotels-16383697e0
+        Start Mapping by SFTP Folder: start-mapping-by-sftp-folder-16383699e0
+        Get Mapping History by Run ID: get-mapping-history-by-run-id-16383700e0
+      Dynamic Mapping APIs:
+        Find Match: find-match-16383709e0
+      Dual Mapping APIs:
+        Overview: overview-1302668m0
+        Get Mappings by Provider Hotel ID: get-mappings-by-provider-hotel-id-16383710e0
+        Get Mappings with Content by Provider Hotel ID: get-mappings-with-content-by-provider-hotel-id-16383711e0
+        Get Dual Mapping API Statistics: get-dual-mapping-api-statistics-16383712e0
+
+  - name: Room Mapping
+    dir: room-mapping
+    openapi: null   # no public spec found; pages are read fully in the browser
+    guides:
+      Getting Started: getting-started-2432591m0
+      Choosing Your Integration Path: choosing-your-integration-path-2431663m0
+      Preparing Your Request Data: preparing-your-request-data-2432585m0
+      Room Name and Description Guidelines: room-name-and-description-guidelines-2432592m0
+      Integration Guidelines and Go Live: integration-guidelines-and-go-live-2432587m0
+      Room Mapping Customizations: room-mapping-customizations-2432588m0
+      Service Limits: service-limits-2432589m0
+      Preparing Your Files: preparing-your-files-2432586m0
+      How Supplier Content Is Standardised: how-supplier-content-is-standardised-2432590m0
+      FAQ: faq-2431665m0
+      References: references-2431667m0
+    endpoints:
+      Mapping API:
+        Map Rooms: map-rooms-16946068e0
+        Get Master Room Amenities: get-master-room-amenities-16946069e0
+        Get Master Room Attributes: get-master-room-attributes-16946070e0
+        Get Provider Names: get-provider-names-16946071e0
+        Get All Provider Names: get-all-provider-names-16946072e0
+      Async Room Mapping API:
+        Get Async Room Mapping Response: get-async-room-mapping-response-19503243e0
+        Map Large Rooms Async: map-large-rooms-async-19503242e0
+      Board Basis Mappings:
+        Get All Master Board Basis: get-all-master-board-basis-25142549e0
+        Map Board Basis: map-board-basis-25142274e0
+      File Based Room Mapping (Offline):
+        Download Mapped File Or Sample File: download-mapped-file-or-sample-file-44994472e0
+        Submit Rooms File: submit-rooms-file-44994473e0
+        Get File Mapping Status: get-file-mapping-status-44994474e0
