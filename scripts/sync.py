@@ -142,7 +142,7 @@ def fetch_html(pg, url: str) -> str:
 
 
 def to_markdown(html: str, page: Page, base: str, slug_to_path: dict[str, str]) -> str:
-    soup = BeautifulSoup(html, "html.parser")
+    soup = BeautifulSoup(redact(html), "html.parser")
     here = os.path.dirname(page.path)
     for a in soup.find_all("a", href=True):
         href = a["href"]
@@ -161,6 +161,21 @@ def to_markdown(html: str, page: Page, base: str, slug_to_path: dict[str, str]) 
     lines = [ln.rstrip() for ln in text.splitlines()]
     lines = [ln for ln in lines if ln.strip() not in NOISE_LINES]
     return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+
+
+SECRET_PATTERNS = [
+    (re.compile(r"PMAK-[0-9a-fA-F]{24}-[0-9a-fA-F]{34}"), "[REDACTED]"),                      # Postman API key
+    (re.compile(r"([?&](?:access_key|api_?key|apikey|token|key|secret)=)[^&\s)\"'>]+", re.I), r"\1[REDACTED]"),
+    (re.compile(r"((?:apikey|api-key|x-api-key|authorization|accountId)\s*[:=]\s*['\"]?)"
+                r"(?:Bearer\s+)?[A-Za-z0-9_\-.=+/]{16,}", re.I), r"\1[REDACTED]"),
+]
+
+
+def redact(text: str) -> str:
+    """Docs examples sometimes contain real keys; never commit them."""
+    for rx, repl in SECRET_PATTERNS:
+        text = rx.sub(repl, text)
+    return text
 
 
 def summary_of(body: str) -> str:
@@ -190,6 +205,7 @@ class Spec:
                     for p, item in (data.get("paths") or {}).items()
                     for m, op in item.items() if m in METHODS]
         self.used: set[tuple[str, str]] = set()
+        self.expanded: set[str] = set()   # models already listed in the current operation
 
     # --- schema helpers
     def _lookup(self, ref: str) -> dict:
@@ -248,9 +264,11 @@ class Spec:
 
     def rows(self, schema, prefix="", depth=0, seen=()):
         s, name = self.deref(schema)
-        if name in seen and name:
-            return
-        seen = seen + ((name,) if name else ())
+        if name:
+            if name in seen or name in self.expanded:
+                return
+            self.expanded.add(name)
+            seen = seen + (name,)
         s = self.merged(s)
         if s.get("type") == "array" and depth == 0 and not prefix:
             yield from self.rows(s.get("items", {}), "[].", depth + 1, seen)
@@ -258,10 +276,14 @@ class Spec:
         required = set(s.get("required") or [])
         for key, sub in (s.get("properties") or {}).items():
             path = f"{prefix}{key}"
-            yield path, self.type_label(sub), key in required, self.describe(sub)
+            inner, _ = self.deref(sub)
+            model = self.deref(inner.get("items", {}))[1] if inner.get("type") == "array" else self.deref(sub)[1]
+            desc = self.describe(sub)
+            if model and model in self.expanded:
+                desc = (desc + f" Fields: same as `{model}` above.").strip()
+            yield path, self.type_label(sub), key in required, desc
             if depth >= 8:
                 continue
-            inner, _ = self.deref(sub)
             if inner.get("type") == "array":
                 yield from self.rows(inner.get("items", {}), f"{path}[].", depth + 1, seen)
             else:
@@ -290,6 +312,7 @@ class Spec:
 
     # --- operations
     def render(self, method, path, item, op, heading="## API specification (from OpenAPI)") -> str:
+        self.expanded = set()
         out = [heading, "", f"`{method} {self.base}{path}`", ""]
         if op.get("summary"):
             out += [f"**Summary:** {op['summary'].strip()}", ""]
@@ -442,7 +465,7 @@ def main() -> int:
                         meta["openapi_operation"] = p.meta["op"] = f"{method} {path}"
                         body += "\n\n" + spec.render(*hit)
                     p.meta["summary"] = summary_of(body)
-                    results[p.path] = frontmatter(meta) + body + "\n"
+                    results[p.path] = redact(frontmatter(meta) + body + "\n")
                     print(f"[{i}/{len(pages)}] ok   {p.path}" + (f"  ({meta['openapi_operation']})" if hit else ""))
                     break
                 except Exception as e:
@@ -480,9 +503,9 @@ def main() -> int:
                      "or undocumented: confirm with Vervotech before relying on them.", ""]
             parts += [spec.render(*o, heading=f"## {o[0]} {o[1]}") for o in extra]
             (tmp / d / "spec-only-endpoints.md").parent.mkdir(parents=True, exist_ok=True)
-            (tmp / d / "spec-only-endpoints.md").write_text("\n".join(parts), encoding="utf-8")
+            (tmp / d / "spec-only-endpoints.md").write_text(redact("\n".join(parts)), encoding="utf-8")
 
-    (tmp / "index.md").write_text(build_index(pages, cfg), encoding="utf-8")
+    (tmp / "index.md").write_text(redact(build_index(pages, cfg)), encoding="utf-8")
 
     managed = [s["dir"] for s in cfg["sections"]] + ["_unsorted", "openapi", "index.md"]
     for name in managed:
@@ -495,6 +518,10 @@ def main() -> int:
             shutil.move(str(src), str(dst))
     shutil.rmtree(tmp, ignore_errors=True)
 
+    big = [f"{f.relative_to(out_root)} ({f.stat().st_size // 1024} KB)" for f in out_root.rglob("*.md")
+           if ".git" not in f.parts and f.stat().st_size > 1_000_000]
+    if big:
+        print("  warning: unusually large files: " + ", ".join(big))
     print(f"\nDone: {len(results)} pages written, {len(failures)} failed (kept previous version).")
     if new:
         print(f"New pages on the site (saved to _unsorted/, add them to structure.yaml): {', '.join(new)}")
