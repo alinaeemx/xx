@@ -516,6 +516,8 @@ Export Mappings File](export-mappings-file.md)
 | `providerMappingsStats[].unMappedHotelsByCountry[].key` | string, nullable | no |  |
 | `providerMappingsStats[].unMappedHotelsByCountry[].value` | string, nullable | no |  |
 | `providerMappingsStats[].unMappedHotelsByCountry[].desc` | string, nullable | no |  |
+| `providerMappingsStats[].unMappedHotelsByCountry[].isEncrypted` | boolean | no |  |
+| `providerMappingsStats[].unMappedHotelsByCountry[].isMasked` | boolean | no |  |
 | `providerMappingsStats[].unMappedHotelsByProperty` | array of Unica.Core.Contracts.Models.KeyValue (object), nullable | no | Fields: same as `Unica.Core.Contracts.Models.KeyValue` above. |
 | `providerMappingsStats[].unMappedHotelsByRating` | array of Unica.Core.Contracts.Models.KeyValue (object), nullable | no | Fields: same as `Unica.Core.Contracts.Models.KeyValue` above. |
 | `providerMappingsStats[].channelStats` | array of Unica.Core.Contracts.Models.ChannelStats (object), nullable | no |  |

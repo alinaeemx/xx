@@ -381,6 +381,103 @@
 | `usageBalances[].currentApiBalance` | integer (int32) | no |  |
 | `usageBalances[].nextAlertCount` | integer (int32) | no |  |
 
+## GET /api/ClientSelfService/access
+
+`GET https://hotelmapping.vervotech.com/api/ClientSelfService/access`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|---|---|---|---|---|
+| `apikey` | header | string | yes |  |
+| `accountId` | header | string | yes |  |
+
+### Responses
+
+#### 200 OK
+
+## GET /api/ClientSelfService/users
+
+`GET https://hotelmapping.vervotech.com/api/ClientSelfService/users`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|---|---|---|---|---|
+| `apikey` | header | string | yes |  |
+| `accountId` | header | string | yes |  |
+
+### Responses
+
+#### 200 OK
+
+## POST /api/ClientSelfService/users
+
+`POST https://hotelmapping.vervotech.com/api/ClientSelfService/users`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|---|---|---|---|---|
+| `apikey` | header | string | yes |  |
+| `accountId` | header | string | yes |  |
+
+### Request body (`application/json`)
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `name` | string, nullable | no |  |
+| `email` | string, nullable | no |  |
+| `role` | string, nullable | no |  |
+
+### Responses
+
+#### 200 OK
+
+## POST /api/ClientSelfService/users/block
+
+`POST https://hotelmapping.vervotech.com/api/ClientSelfService/users/block`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|---|---|---|---|---|
+| `apikey` | header | string | yes |  |
+| `accountId` | header | string | yes |  |
+
+### Request body (`application/json`)
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `userId` | string, nullable | no |  |
+| `blocked` | boolean | no |  |
+
+### Responses
+
+#### 200 OK
+
+## POST /api/ClientSelfService/users/reset
+
+`POST https://hotelmapping.vervotech.com/api/ClientSelfService/users/reset`
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+|---|---|---|---|---|
+| `apikey` | header | string | yes |  |
+| `accountId` | header | string | yes |  |
+
+### Request body (`application/json`)
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `userId` | string, nullable | no |  |
+| `blocked` | boolean | no |  |
+
+### Responses
+
+#### 200 OK
+
 ## POST /api/ContentFiles/supplier/startmapping
 
 `POST https://hotelmapping.vervotech.com/api/ContentFiles/supplier/startmapping`
@@ -1808,6 +1905,8 @@ Type: `map of string`
 | `hotels[].attributes[].key` | string, nullable | no |  |
 | `hotels[].attributes[].value` | string, nullable | no |  |
 | `hotels[].attributes[].desc` | string, nullable | no |  |
+| `hotels[].attributes[].isEncrypted` | boolean | no |  |
+| `hotels[].attributes[].isMasked` | boolean | no |  |
 | `hotels[].tags` | array of string, nullable | no |  |
 | `hotels[].channelIds` | array of string, nullable | no |  |
 | `hotels[].ratePlanTypes` | array of string, nullable | no |  |
